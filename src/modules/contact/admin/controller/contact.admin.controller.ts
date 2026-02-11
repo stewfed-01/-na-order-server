@@ -4,8 +4,6 @@ import ThrowError from "../../../../middleware/errorHandler.js";
 import ContactAdminService from "../service/contact.admin.service.js";
 
 class ContactAdminController {
-
-
     static async listContact(req: Request, res: Response): Promise<any> {
         try {
             const data = await ContactAdminService.listContact(req.query);
@@ -26,8 +24,7 @@ class ContactAdminController {
             }
         }
     }
-
-
+    
     static async listQuote(req: Request, res: Response): Promise<any> {
         try {
             const data = await ContactAdminService.listQuote(req.query);

@@ -4,7 +4,7 @@ import ContactUserService from "../service/contact.user.service.js";
 class ContactUserController {
     static async createEnquiry(req, res) {
         try {
-            // console.log("Enquiry hits now...");
+            console.log("Enquiry hits now...", req.body);
             await ContactUserService.createEnquiry(req.body);
             return sendSuccess(res, 201, "Enquiry Created", "Your response was sended");
         }
@@ -22,7 +22,7 @@ class ContactUserController {
     }
     static async createQuoteRequest(req, res) {
         try {
-            console.log("Quote request hitting...");
+            // console.log("Quote request hitting...", req.body);
             await ContactUserService.createQuoteRequest(req.body);
             return sendSuccess(res, 201, "Quote Data Saved Succesfully", "Thank you! Your request has been submitted. We will contact you soon.");
         }

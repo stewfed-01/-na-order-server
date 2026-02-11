@@ -21,7 +21,7 @@ class ContactAdminService {
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedSearch)) {
         query.email = { $regex: trimmedSearch, $options: "i" };
       } else if (/^[0-9]{7,15}$/.test(trimmedSearch)) {
-        query.contact = { $regex: trimmedSearch };
+        query.phone = { $regex: trimmedSearch };
       } else {
         query.fname = { $regex: trimmedSearch, $options: "i" };
       }
@@ -69,7 +69,7 @@ class ContactAdminService {
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedSearch)) {
         query.email = { $regex: trimmedSearch, $options: "i" };
       } else if (/^[0-9]{7,15}$/.test(trimmedSearch)) {
-        query.contact = { $regex: trimmedSearch };
+        query.phone = { $regex: trimmedSearch };
       } else {
         query.name = { $regex: trimmedSearch, $options: "i" };
       }

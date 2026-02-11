@@ -2,7 +2,7 @@ export interface ContactTypes {
     fname: string;
     lname: string;
     email: string;
-    contact: string;
+    phone: string;
+    requiredService: string;
     message: string;
-    createdAt: Date;
 }
