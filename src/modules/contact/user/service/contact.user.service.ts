@@ -15,7 +15,6 @@ class ContactUserService {
 
   private static validateStringField(
     value: any,
-    fieldName: string,
     message: string
   ) {
     if (!value || typeof value !== "string" || value.trim().length === 0) {
@@ -31,14 +30,13 @@ class ContactUserService {
 
     const { requiredService, phone, email, fname, lname, message } = data;
 
-    this.validateStringField(fname, "fname", "First name is required");
-    this.validateStringField(lname, "lname", "Last name is required");
-    this.validateStringField(email, "email", "Email address is required");
-    this.validateStringField(String(phone), "phone", "Phone number is required");
-    this.validateStringField(message, "message", "Message is required");
+    this.validateStringField(fname, "First name is required");
+    this.validateStringField(lname, "Last name is required");
+    this.validateStringField(email, "Email address is required");
+    this.validateStringField(String(phone), "Phone number is required");
+    this.validateStringField(message, "Message is required");
     this.validateStringField(
       requiredService,
-      "requiredService",
       "Please select a service type"
     );
 
@@ -64,17 +62,16 @@ class ContactUserService {
     const { requiredService, location, phone, email, name, area, message } =
       data;
 
-    this.validateStringField(name, "name", "Full name is required");
-    this.validateStringField(email, "email", "Email address is required");
-    this.validateStringField(String(phone), "phone", "Phone number is required");
+    this.validateStringField(name,"Full name is required");
+    this.validateStringField(email,  "Email address is required");
+    this.validateStringField(String(phone),  "Phone number is required");
     this.validateStringField(
       requiredService,
-      "requiredService",
       "Please select a service type"
     );
-    this.validateStringField(location, "location", "Location is required");
-      this.validateStringField(area, "area", "Area is required");
-      this.validateStringField(message, "message", "Message is required")
+    this.validateStringField(location, "Location is required");
+      this.validateStringField(area,  "Area is required");
+      this.validateStringField(message, "Message is required")
 
     // message is optional? If required, enable this:
     // this.validateStringField(message, "message", "Message is required");
