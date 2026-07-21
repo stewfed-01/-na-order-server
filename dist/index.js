@@ -11,8 +11,13 @@ async function startServer() {
     try {
         await connectMongo();
         app.use(cors({
-            origin: ["https://naorder.in"],
+            origin: [
+                "http://localhost:3000",
+                "https://naorder.in",
+                "https://www.naorder.in",
+            ],
             methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+            credentials: true,
         }));
         app.use(express.json());
         app.use(constant_routes);

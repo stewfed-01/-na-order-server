@@ -14,11 +14,15 @@ async function startServer() {
     await connectMongo();
 
       app.use(
-    cors({
-      origin: ["https://naorder.in"],
-      methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-    })
-  );
+  cors({
+    origin: [
+      "https://naorder.in",
+      "https://www.naorder.in",
+    ],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true,
+  })
+);
     app.use(express.json());
     app.use(constant_routes)
     app.use("/api/auth", authAdminRouter);
